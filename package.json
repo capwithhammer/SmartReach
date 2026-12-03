@@ -1,0 +1,38 @@
+{
+  "name": "smartreach",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SmartReach — Zero-cost Smart Email Outreach Automation SaaS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api,worker -c cyan,green,yellow \"npm run dev:web\" \"npm run dev:api\" \"npm run dev:worker\"",
+    "dev:web": "npm run dev --workspace=@smartreach/web",
+    "dev:api": "npm run dev --workspace=@smartreach/api",
+    "dev:worker": "npm run dev --workspace=@smartreach/worker",
+    "build": "npm run build --workspace=@smartreach/shared && npm run build --workspace=@smartreach/api && npm run build --workspace=@smartreach/worker && npm run build --workspace=@smartreach/web",
+    "postinstall": "npm run build --workspace=@smartreach/shared",
+    "start:api": "npm run start --workspace=@smartreach/api",
+    "start:worker": "npm run start --workspace=@smartreach/worker",
+    "test": "npm test --workspace=@smartreach/api",
+    "typecheck": "npm run typecheck --workspace=@smartreach/shared && npm run typecheck --workspace=@smartreach/api && npm run typecheck --workspace=@smartreach/worker && npm run typecheck --workspace=@smartreach/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.16.0",
+    "eslint-config-prettier": "^9.1.0",
+    "globals": "^15.13.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
